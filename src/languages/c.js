@@ -454,8 +454,24 @@ export default function(hljs) {
     built_in: C_BUILT_INS.concat(C_COMPILER_EXTENSIONS)
   };
 
+  // WG14 N3355: named break/continue operands can be separated by C trivia.
+  const JUMP_GAP = /(?:[ \t\n]|\\\n|\/\*(?:[^*]|\*(?!\/))*\*\/|\/\/(?:[^\\\n]|\\(?!\n)|\\\n)*\n)*/;
+  const NAMED_JUMP = {
+    begin: regex.concat(/\b(?:break|continue)\b/, regex.lookahead(
+      regex.concat(JUMP_GAP, hljs.UNDERSCORE_IDENT_RE, JUMP_GAP, /;/)
+    )),
+    beginScope: 'keyword',
+    end: /;/,
+    contains: [
+      C_LINE_COMMENT_MODE,
+      hljs.C_BLOCK_COMMENT_MODE,
+      { match: hljs.UNDERSCORE_IDENT_RE, scope: 'symbol' }
+    ]
+  };
+
   const EXPRESSION_CONTAINS = [
     ...PREPROCESSORS,
+    NAMED_JUMP,
     TYPES,
     C_LINE_COMMENT_MODE,
     hljs.C_BLOCK_COMMENT_MODE,

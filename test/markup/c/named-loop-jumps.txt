@@ -1,0 +1,26 @@
+int scan(const int matrix[2][2]) {
+  _outer: for (int row = 0; row < 2; ++row) {
+    for (int col = 0; col < 2; ++col) {
+      if (matrix[row][col] < 0)
+        break _outer;
+      else if (matrix[row][col] == 0)
+        continue /* next row */ _outer;
+      if (matrix[row][col] == 5)
+        break;
+    }
+  }
+  dispatch: switch (matrix[0][0]) {
+    case 1:
+      while (matrix[1][1]) {
+        break dispatch;
+      }
+      break;
+    case 2:
+      break // multiple lines are fine
+        dispatch;
+    default:
+      goto done;
+  }
+done:
+  return 0;
+}

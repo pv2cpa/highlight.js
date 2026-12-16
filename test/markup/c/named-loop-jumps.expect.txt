@@ -1,0 +1,26 @@
+<span class="hljs-type">int</span> <span class="hljs-title function_">scan</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">int</span> matrix[<span class="hljs-number">2</span>][<span class="hljs-number">2</span>])</span> {
+  _outer: <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> row = <span class="hljs-number">0</span>; row &lt; <span class="hljs-number">2</span>; ++row) {
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> col = <span class="hljs-number">0</span>; col &lt; <span class="hljs-number">2</span>; ++col) {
+      <span class="hljs-keyword">if</span> (matrix[row][col] &lt; <span class="hljs-number">0</span>)
+        <span class="hljs-keyword">break</span> <span class="hljs-symbol">_outer</span>;
+      <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (matrix[row][col] == <span class="hljs-number">0</span>)
+        <span class="hljs-keyword">continue</span> <span class="hljs-comment">/* next row */</span> <span class="hljs-symbol">_outer</span>;
+      <span class="hljs-keyword">if</span> (matrix[row][col] == <span class="hljs-number">5</span>)
+        <span class="hljs-keyword">break</span>;
+    }
+  }
+  dispatch: <span class="hljs-keyword">switch</span> (matrix[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>]) {
+    <span class="hljs-keyword">case</span> <span class="hljs-number">1</span>:
+      <span class="hljs-keyword">while</span> (matrix[<span class="hljs-number">1</span>][<span class="hljs-number">1</span>]) {
+        <span class="hljs-keyword">break</span> <span class="hljs-symbol">dispatch</span>;
+      }
+      <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-number">2</span>:
+      <span class="hljs-keyword">break</span> <span class="hljs-comment">// multiple lines are fine</span>
+        <span class="hljs-symbol">dispatch</span>;
+    <span class="hljs-keyword">default</span>:
+      <span class="hljs-keyword">goto</span> done;
+  }
+done:
+  <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
